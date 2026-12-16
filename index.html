@@ -53,13 +53,47 @@ table{width:100%;border-collapse:collapse;background:white;border:2px solid var(
 footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p{color:#ddd}
 .small{font-size:.88rem;color:var(--muted)}.placeholder{background:#fff9df;border:1px dashed #92741c;padding:12px;border-radius:10px;color:#55430e}
 @media(max-width:700px){.nav{min-height:72px}.grid{grid-template-columns:1fr}.hero{padding:55px 0 35px}.card{padding:20px;box-shadow:6px 6px 0 var(--ink)}.section-head{align-items:start;flex-direction:column}table{font-size:.85rem}th,td{padding:9px}}
+/* Career Exploration: responsive pathway cards */
+.career-intro{max-width:760px;margin:0 0 22px;color:var(--muted);line-height:1.7}
+.career-card{padding:0;overflow:hidden}
+.career-card-head{display:flex;align-items:center;gap:16px;padding:22px 24px;background:linear-gradient(110deg,#fff 0%,#fff7fa 100%);border-bottom:1px solid #eadde3}
+.career-card-head .iconbox{flex:0 0 56px;width:56px;height:56px;margin:0;font-size:1.6rem}
+.career-card-title{min-width:0;flex:1}
+.career-card-title h3{font-size:clamp(1.12rem,2vw,1.45rem);margin:0 0 6px}
+.career-card-title p{margin:0;line-height:1.55;color:var(--muted)}
+.preferred-label{display:inline-block;flex:0 0 auto;background:#f6dce6;border:1px solid #d98eac;border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:850;color:#75445a}
+.career-details{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:14px 8px 18px}
+.career-detail{min-width:0;padding:4px 13px;border-right:1px solid #e5dce1}
+.career-detail:last-child{border-right:0}
+.career-detail h4{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:7px 10px;background:#f9e8ef;border-radius:999px;font-size:.78rem;line-height:1.2}
+.career-detail ul{margin:0;padding-left:17px}
+.career-detail li{font-size:.86rem;line-height:1.5;margin:0 0 6px;overflow-wrap:anywhere}
+.career-detail p{font-size:.86rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.career-card{margin-bottom:22px}
+@media(max-width:900px){
+ .career-details{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ .career-detail:nth-child(2n){border-right:0}
+ .career-detail:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .career-card-head{align-items:flex-start;flex-wrap:wrap;padding:18px}
+ .career-card-head .iconbox{flex-basis:48px;width:48px;height:48px}
+ .career-card-title{flex-basis:calc(100% - 68px)}
+ .preferred-label{margin-left:64px}
+ .career-details{grid-template-columns:1fr;padding:10px 18px 18px;gap:0}
+ .career-detail,.career-detail:nth-child(2n){border-right:0;border-bottom:1px solid #eadde3;padding:13px 0}
+ .career-detail:last-child{grid-column:auto;border-bottom:0}
+ .career-detail h4{font-size:.82rem}
+ .career-detail li,.career-detail p{font-size:.94rem;line-height:1.6}
+}
+
 </style>
 </head>
 <body>
 <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Toggle navigation">
 <header>
  <div class="wrap nav">
-  <a class="brand" href="#home">AISYAH AQILAH E-PORTFOLIO</a>
+  <a class="brand" href="#home">AISYAH AQILAH (082643)</a>
   <label class="menu-btn" for="navToggle" aria-label="Open or close navigation"><span class="menu-open">☰</span><span class="menu-close">×</span></label>
  </div>
 </header>
@@ -85,7 +119,7 @@ footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p
  <div class="monogram">AA</div>
  <span class="pill">· INDIVIDUAL E-PORTFOLIO ·</span>
  <h1>Building a Safer<br><span class="accent">Digital Future.</span></h1>
- <p>Hello, I am <strong>Aisyah Aqilah Binti Hisyamuddin</strong>, a Bachelor of Computer Science (Internet Computing) student at University Sultan Zainal Abidin (UniSZA).</p>
+ <p>Hello, I am <strong>Aisyah Aqilah Binti Hisyamuddin</strong>, a Bachelor of Computer Science (Internet Computing) student at Universiti Sultan Zainal Abidin (UniSZA).</p>
  <div class="actions"><a class="btn" href="#career">Explore My Career</a></div>
 </section>
 
@@ -98,13 +132,124 @@ footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p
 </section>
 
 <section class="wrap" id="career">
- <div class="section-head"><div><div class="kicker"></div><h2>Career Exploration</h2></div><span class="pill">Three pathways</span></div>
- <div class="grid">
-  <article class="card"><div class="iconbox">🛡️</div><h3>Web Application Security Specialist</h3><p><strong>Responsibilities:</strong> assess web application risks, identify vulnerabilities, recommend secure design and help protect data and user sessions.</p><p><strong>Technical skills:</strong> web technologies, HTTP, authentication, access control, secure coding, vulnerability testing and basic networking.</p><p><strong>Personal skills:</strong> analytical thinking, attention to detail, communication and ethical conduct.</p><p><strong>Preparation:</strong> computing degree or relevant experience; practical security training and recognised certifications can strengthen readiness.</p><p><strong>Industries & progression:</strong> technology, finance, e-commerce and government; junior application security roles can progress to senior specialist or security architect.</p></article>
-  <article class="card"><div class="iconbox">💻</div><h3>Secure Software Developer</h3><p><strong>Responsibilities:</strong> develop and maintain software while applying secure coding practices, testing input handling and protecting application data.</p><p><strong>Technical skills:</strong> programming, software engineering, database fundamentals, code review and security testing.</p><p><strong>Personal skills:</strong> teamwork, adaptability, problem solving and clear documentation.</p><p><strong>Preparation:</strong> computer science or software development background, programming portfolio and secure development learning.</p><p><strong>Industries & progression:</strong> software companies, banking, public services and product teams; developer to senior developer, security champion or secure software lead.</p></article>
-  <article class="card"><div class="iconbox">📡</div><h3>Cybersecurity Analyst</h3><p><strong>Responsibilities:</strong> monitor security events, investigate alerts, analyse risks and support incident response and security awareness.</p><p><strong>Technical skills:</strong> networking, operating systems, logs, security tools, threat concepts and incident handling.</p><p><strong>Personal skills:</strong> careful judgement, communication, teamwork and working methodically.</p><p><strong>Preparation:</strong> computing or cybersecurity education, hands-on labs and foundational security training.</p><p><strong>Industries & progression:</strong> security operations, managed service providers, finance and government; analyst to senior analyst, incident responder or security operations lead.</p></article>
+ <div class="section-head">
+  <div><div class="kicker">Explore computing careers</div><h2>Career Exploration</h2></div>
+  <span class="pill">Three pathways</span>
  </div>
- <p class="note"><strong>Research task before submission:</strong> Add current job-advertisement examples for these three roles and verify the exact qualifications, skills and experience requested by employers.</p>
+ <p class="career-intro">I explored three computing career pathways that connect with my Computer Science (Internet Computing) background and the security responsibilities discussed in this portfolio.</p>
+
+ <article class="card career-card">
+  <div class="career-card-head">
+   <div class="iconbox">🛡️</div>
+   <div class="career-card-title">
+    <h3>Web Application Security Specialist</h3>
+    <p>Focuses on assessing and improving the security of websites and web applications, including the protection of user data and access.</p>
+   </div>
+   <span class="preferred-label">★ Preferred career</span>
+  </div>
+  <div class="career-details">
+   <div class="career-detail"><h4>▤ Responsibilities</h4><ul>
+    <li>Assess web application risks and vulnerabilities.</li>
+    <li>Recommend secure designs and fixes.</li>
+    <li>Help protect user data and sessions.</li>
+   </ul></div>
+   <div class="career-detail"><h4>‹/› Technical skills</h4><ul>
+    <li>Web technologies and HTTP.</li>
+    <li>Authentication and access control.</li>
+    <li>Secure coding and vulnerability testing.</li>
+    <li>Basic networking.</li>
+   </ul></div>
+   <div class="career-detail"><h4>♧ Personal skills</h4><ul>
+    <li>Analytical thinking.</li>
+    <li>Attention to detail.</li>
+    <li>Communication.</li>
+    <li>Ethical conduct.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▱ Qualifications</h4><ul>
+    <li>Computing or IT degree, or relevant experience.</li>
+    <li>Practical security training.</li>
+    <li>Optional examples: Security+ or relevant OWASP training.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▥ Industries & progression</h4><ul>
+    <li>Technology, finance, e-commerce and government.</li>
+    <li>Junior security role → specialist → senior application security role or security architect.</li>
+   </ul></div>
+  </div>
+ </article>
+
+ <article class="card career-card">
+  <div class="career-card-head">
+   <div class="iconbox">💻</div>
+   <div class="career-card-title">
+    <h3>Secure Software Developer</h3>
+    <p>Develops and maintains software while applying secure coding practices and protecting application data throughout development.</p>
+   </div>
+  </div>
+  <div class="career-details">
+   <div class="career-detail"><h4>▤ Responsibilities</h4><ul>
+    <li>Develop and maintain software securely.</li>
+    <li>Apply secure coding practices.</li>
+    <li>Test input handling and protect application data.</li>
+   </ul></div>
+   <div class="career-detail"><h4>‹/› Technical skills</h4><ul>
+    <li>Programming and software engineering.</li>
+    <li>Database fundamentals.</li>
+    <li>Code review and security testing.</li>
+   </ul></div>
+   <div class="career-detail"><h4>♧ Personal skills</h4><ul>
+    <li>Teamwork and adaptability.</li>
+    <li>Problem-solving.</li>
+    <li>Clear documentation.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▱ Qualifications</h4><ul>
+    <li>Computer Science or software development background.</li>
+    <li>Programming portfolio.</li>
+    <li>Secure development learning; relevant certifications can be an advantage.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▥ Industries & progression</h4><ul>
+    <li>Software companies, banking, public services and product teams.</li>
+    <li>Developer → senior developer → security champion or secure software lead.</li>
+   </ul></div>
+  </div>
+ </article>
+
+ <article class="card career-card">
+  <div class="career-card-head">
+   <div class="iconbox">📡</div>
+   <div class="career-card-title">
+    <h3>Cybersecurity Analyst</h3>
+    <p>Monitors security events, investigates alerts, analyses risks and supports an organisation's incident response.</p>
+   </div>
+  </div>
+  <div class="career-details">
+   <div class="career-detail"><h4>▤ Responsibilities</h4><ul>
+    <li>Monitor security events and alerts.</li>
+    <li>Investigate suspicious activity and analyse risks.</li>
+    <li>Support incident response and security awareness.</li>
+   </ul></div>
+   <div class="career-detail"><h4>‹/› Technical skills</h4><ul>
+    <li>Networking and operating systems.</li>
+    <li>Security tools and log analysis.</li>
+    <li>Threat concepts and incident handling.</li>
+   </ul></div>
+   <div class="career-detail"><h4>♧ Personal skills</h4><ul>
+    <li>Careful judgement.</li>
+    <li>Communication and teamwork.</li>
+    <li>Methodical working.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▱ Qualifications</h4><ul>
+    <li>Computing or cybersecurity education.</li>
+    <li>Hands-on security labs.</li>
+    <li>Optional examples: CompTIA Security+ or relevant entry-level training.</li>
+   </ul></div>
+   <div class="career-detail"><h4>▥ Industries & progression</h4><ul>
+    <li>Security operations, managed service providers, finance and government.</li>
+    <li>Junior analyst → analyst → senior analyst, incident responder or SOC lead.</li>
+   </ul></div>
+  </div>
+ </article>
+
+ <p class="note"><strong>Research task before submission:</strong> Add current job-advertisement examples for these three roles. Check the exact qualifications, skills and experience requested by employers, because requirements can differ between organisations.</p>
 </section>
 
 <section class="wrap" id="selected">
