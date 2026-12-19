@@ -87,6 +87,84 @@ footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p
  .career-detail li,.career-detail p{font-size:.94rem;line-height:1.6}
 }
 
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin-top:25px;
+}
+
+.evidence-card{
+  background:white;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:8px 8px 0 var(--ink);
+  margin-bottom:10px;
+  height:fit-content;
+  min-height:0;
+  position:relative;
+}
+
+.evidence-card::after{
+  content:"🌸";
+  position:absolute;
+  top:18px;
+  right:20px;
+  font-size:2rem;
+  opacity:0.75;
+  pointer-events:none;
+}
+
+.evidence-card img{
+  width:100%;
+  height:280px;
+  object-fit:contain;
+  background:#f9e8ef;
+  padding:12px;
+}
+
+.evidence-content{
+  padding:20px;
+}
+
+.evidence-content h3{
+  margin:0 0 10px;
+  font-size:1.3rem;
+}
+
+.evidence-content p{
+  line-height:1.6;
+  color:#39343e;
+}
+
+.evidence-tags{
+  margin:12px 0 18px;
+}
+
+.evidence-btn{
+  display:inline-block;
+  padding:10px 20px;
+  background:#d98eac;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:850;
+  box-shadow:3px 3px 0 var(--ink);
+}
+
+.evidence-btn:hover{
+  background:#f6dce6;
+}
+
+@media(max-width:700px){
+  .evidence-grid{
+    grid-template-columns:1fr;
+  }
+  .evidence-card img{
+    height:240px;
+  }
+}
 </style>
 </head>
 <body>
@@ -405,7 +483,31 @@ footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p
 <section class="wrap" id="evidence">
  <div class="section-head"><div><div class="kicker"></div><h2>Evidence & References</h2></div><span class="pill">Proof of learning</span></div>
  <div class="grid">
-  <article class="card"><div class="iconbox">📄</div><h3>Supporting Evidence</h3><ul><li>Current job advertisements for the three explored careers.</li><li>Relevant professional-body and certification information.</li><li>Training records, course certificates or lab completion evidence.</li><li>CV or professional profile.</li><li>Relevant academic or personal projects, accurately labelled by status.</li></ul><p class="placeholder">Add your actual screenshots, links or documents here. Do not use invented certificates or job evidence.</p></article>
+  <article class="evidence-card">
+
+  <div class="evidence-content">
+    <h3>FitPower – Fitness & Wellness App</h3>
+
+    <p>
+      FitPower is a fitness and wellness mobile application UI/UX
+      design created using Figma. It focuses on helping users manage
+      their workout activities, meal plans, water intake and fitness
+      progress through a user-friendly interface.
+    </p>
+
+    <div class="evidence-tags">
+      <span class="tag">Figma</span>
+      <span class="tag">UI/UX Design</span>
+      <span class="tag">Mobile App Prototype</span>
+    </div>
+
+   <button type="button"
+        class="evidence-btn"
+        onclick="openFitPowerModal()">
+    View Evidence
+</button>
+  </div>
+</article>
   <article class="card"><div class="iconbox">📚</div><h3>References to add and verify</h3><ul><li>OWASP — Web Application Security resources: <a href="https://owasp.org/" target="_blank" rel="noopener">owasp.org</a></li><li>NIST — Cybersecurity publications: <a href="https://www.nist.gov/cybersecurity" target="_blank" rel="noopener">nist.gov/cybersecurity</a></li><li>Relevant employer job advertisements (add exact title, organisation, URL and access date).</li><li>Certification provider pages (add the exact certification and requirements consulted).</li></ul><p class="small">Use a consistent citation style and cite each factual claim that comes from an external source.</p></article>
  </div>
 </section>
@@ -434,6 +536,66 @@ document.querySelectorAll('#menu a').forEach(link => {
   });
 });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') navToggle.checked = false; });
+function openFitPowerModal() {
+    const images = [
+        "images/fitpower-home.png",
+        "images/fitpower-workout.png",
+        "images/fitpower-meal.png",
+        "images/fitpower-progress.png",
+        "images/fitpower-profile.png",
+        "images/Fitpower-overview.png"
+    ];
+
+    let currentImage = 0;
+
+    const modal = document.createElement("div");
+    modal.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.85);
+        z-index:9999;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    `;
+
+    modal.innerHTML = `
+        <div style="background:white;padding:20px;border-radius:18px;
+        max-width:850px;width:100%;text-align:center;position:relative;">
+            <button id="closeFit" style="position:absolute;right:12px;top:10px;
+            font-size:28px;border:0;background:none;cursor:pointer;">&times;</button>
+
+            <h2>FitPower - Project Gallery</h2>
+
+            <img id="fitImage" src="${images[0]}"
+            style="width:100%;height:65vh;object-fit:contain;">
+
+            <p id="fitCount">1 / 6</p>
+
+            <button id="fitNext" class="evidence-btn">Next</button>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    function showImage() {
+        modal.querySelector("#fitImage").src = images[currentImage];
+        modal.querySelector("#fitCount").textContent =
+            `${currentImage + 1} / ${images.length}`;
+    }
+
+    modal.querySelector("#fitNext").onclick = () => {
+        currentImage = (currentImage + 1) % images.length;
+        showImage();
+    };
+
+    modal.querySelector("#closeFit").onclick = () => modal.remove();
+
+    modal.onclick = event => {
+        if (event.target === modal) modal.remove();
+    };
+}
 </script>
 </body>
 </html>
