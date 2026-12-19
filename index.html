@@ -508,6 +508,35 @@ footer{background:var(--ink);color:white;padding:32px 0;margin-top:25px}footer p
 </button>
   </div>
 </article>
+<article class="evidence-card">
+
+  <div class="evidence-content">
+
+    <h3>SmartLocker - Locker Booking Mobile App</h3>
+
+    <p>
+      SmartLocker is a mobile application developed using Flutter
+      and Dart to facilitate locker booking and management.
+      It provides separate interfaces for administrators and
+      students, allowing users to manage lockers, view bookings
+      and verify reservations using QR codes.
+    </p>
+
+    <div class="evidence-tags">
+      <span class="tag">Flutter</span>
+      <span class="tag">Dart</span>
+      <span class="tag">Mobile App Development</span>
+      <span class="tag">QR Code</span>
+    </div>
+
+    <button type="button"
+            class="evidence-btn"
+            onclick="openSmartLockerModal()">
+      View Evidence
+    </button>
+
+  </div>
+</article>
   <article class="card"><div class="iconbox">📚</div><h3>References to add and verify</h3><ul><li>OWASP — Web Application Security resources: <a href="https://owasp.org/" target="_blank" rel="noopener">owasp.org</a></li><li>NIST — Cybersecurity publications: <a href="https://www.nist.gov/cybersecurity" target="_blank" rel="noopener">nist.gov/cybersecurity</a></li><li>Relevant employer job advertisements (add exact title, organisation, URL and access date).</li><li>Certification provider pages (add the exact certification and requirements consulted).</li></ul><p class="small">Use a consistent citation style and cite each factual claim that comes from an external source.</p></article>
  </div>
 </section>
@@ -591,6 +620,65 @@ function openFitPowerModal() {
     };
 
     modal.querySelector("#closeFit").onclick = () => modal.remove();
+
+    modal.onclick = event => {
+        if (event.target === modal) modal.remove();
+    };
+}
+    function openSmartLockerModal() {
+    const images = [
+        "images/smartlocker-login.png",
+        "images/smartlocker-admin.png",
+        "images/smartlocker-manage.png",
+        "images/smartlocker-user.png",
+        "images/smartlocker-booking.png"
+    ];
+
+    let currentImage = 0;
+
+    const modal = document.createElement("div");
+    modal.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.85);
+        z-index:9999;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    `;
+
+    modal.innerHTML = `
+        <div style="background:white;padding:20px;border-radius:18px;
+        max-width:850px;width:100%;text-align:center;position:relative;">
+            <button id="closeLocker" style="position:absolute;right:12px;top:10px;
+            font-size:28px;border:0;background:none;cursor:pointer;">&times;</button>
+
+            <h2>SmartLocker - Project Gallery</h2>
+
+            <img id="lockerImage" src="${images[0]}"
+            style="width:100%;height:65vh;object-fit:contain;">
+
+            <p id="lockerCount">1 / 5</p>
+
+            <button id="lockerNext" class="evidence-btn">Next</button>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    function showImage() {
+        modal.querySelector("#lockerImage").src = images[currentImage];
+        modal.querySelector("#lockerCount").textContent =
+            `${currentImage + 1} / ${images.length}`;
+    }
+
+    modal.querySelector("#lockerNext").onclick = () => {
+        currentImage = (currentImage + 1) % images.length;
+        showImage();
+    };
+
+    modal.querySelector("#closeLocker").onclick = () => modal.remove();
 
     modal.onclick = event => {
         if (event.target === modal) modal.remove();
