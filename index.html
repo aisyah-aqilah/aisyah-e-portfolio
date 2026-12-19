@@ -1205,20 +1205,27 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealElements.forEach(element => {
     revealObserver.observe(element);
 });
-const backToTop = document.getElementById("backToTop");
+document.addEventListener("DOMContentLoaded", function () {
+    const backToTop = document.getElementById("backToTop");
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        backToTop.style.display = "grid";
-    } else {
-        backToTop.style.display = "none";
+    if (!backToTop) {
+        console.error("Back to Top button not found!");
+        return;
     }
-});
 
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            backToTop.style.display = "grid";
+        } else {
+            backToTop.style.display = "none";
+        }
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 });
 </script>
